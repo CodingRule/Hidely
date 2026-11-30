@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0a0c" />
+    {% seo %}
+    <link rel="icon" href="{{ '/images/icon.png' | relative_url }}" />
+    <link rel="stylesheet" href="{{ '/docs.css' | relative_url }}" />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="top">
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a7.5 7.5 0 0 0-7.5 7.5v10.2l2.5-2.1 2.5 2.1 2.5-2.1 2.5 2.1 2.5-2.1 2.5 2.1V10A7.5 7.5 0 0 0 12 2.5Zm-2.8 6.2a1.3 1.6 0 1 1 0 3.2 1.3 1.6 0 0 1 0-3.2Zm5.6 0a1.3 1.6 0 1 1 0 3.2 1.3 1.6 0 0 1 0-3.2Z" fill="currentColor" fill-rule="evenodd" /></svg>
+        <span>Hidely</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="{{ '/#try' | relative_url }}">Test page</a>
+        <a href="{{ '/COMPATIBILITY.html' | relative_url }}">What's tested</a>
+        <a href="https://github.com/CodingRule/Hidely">GitHub</a>
+        <a class="download" href="https://github.com/CodingRule/Hidely/releases/latest">Download</a>
+      </nav>
+    </header>
+    <main id="content" class="doc">
+      {{ content }}
+    </main>
+    <footer class="foot">
+      <p>
+        Hidely is free and open source under the MIT licence.
+        <a href="https://github.com/CodingRule/Hidely/edit/main/docs/{{ page.path }}">Improve this page</a>
+        · <a href="{{ '/privacy.html' | relative_url }}">Privacy</a>
+      </p>
+    </footer>
+  </body>
+</html>

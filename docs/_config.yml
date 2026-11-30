@@ -1,0 +1,48 @@
+# GitHub Pages builds this folder with Jekyll. index.html, privacy.html and test-window.html
+# have no front matter, so Jekyll copies them unchanged. The Markdown pages (the
+# compatibility record, the extension notes, guides) get the `doc` layout and search tags.
+title: Hidely
+description: >-
+  Hide any window from screen sharing, recordings and screenshots on Windows. Works with
+  Zoom, Microsoft Teams, Discord, Google Meet and OBS. Free and open source.
+url: https://codingrule.github.io
+baseurl: /Hidely
+lang: en
+logo: /images/icon.png
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-relative-links
+  - jekyll-optional-front-matter
+  - jekyll-titles-from-headings
+
+relative_links:
+  enabled: true
+
+defaults:
+  - scope: { path: "" }
+    values: { layout: doc }
+  - scope: { path: "COMPATIBILITY.md" }
+    values:
+      description: >-
+        Which screen sharing and recording apps leave a window protected by Hidely out of the
+        picture: Zoom, Teams, Discord, Google Meet, OBS, Firefox, Snipping Tool and more,
+        with versions and dates.
+  - scope: { path: "EXTENSION.md" }
+    values:
+      description: >-
+        Hidely for browsers keeps a Chrome or Edge window out of screen sharing while a tab
+        or site you marked private is showing. Setup, limits and privacy.
+  - scope: { path: "SETTINGS.md" }
+    values:
+      description: Where Hidely keeps its settings file, what each field means, and how to back it up.
+  - scope: { path: "DRIVER.md" }
+    values:
+      description: >-
+        Why Hidely does not ship a kernel driver: what it would add, what it would cost, and
+        what would be needed before it could be built safely.
+  - scope: { path: "guides" }
+    values: { layout: doc }
+
+exclude:
+  - "*.ps1"

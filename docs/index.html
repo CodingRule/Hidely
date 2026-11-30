@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Hidely: hide any window from your screen share on Windows</title>
-    <meta name="description" content="Hidely is a free, open-source Windows app that keeps the windows you choose out of screen sharing, streams, recordings and screenshots, while you still see them. Test what your viewers see, right on this page." />
+    <meta name="description" content="Hide a window from screen sharing on Windows. Hidely keeps the windows you choose out of Zoom, Teams, Discord, Google Meet and OBS, recordings and screenshots, while you still see them. Free and open source." />
     <link rel="canonical" href="https://codingrule.github.io/Hidely/" />
     <meta name="google-site-verification" content="Rx6goFqbaEuaxWZKImhElExFyyiRsDjZOoLav3JiuWc" />
     <meta name="theme-color" content="#0a0a0c" />
@@ -15,8 +15,13 @@
     <meta property="og:description" content="Keep the windows you choose out of screen shares, streams, recordings and screenshots, while you still see them. Free and open source." />
     <meta property="og:url" content="https://codingrule.github.io/Hidely/" />
     <meta property="og:image" content="https://codingrule.github.io/Hidely/images/screenshot.png" />
+    <meta property="og:image:width" content="1040" />
+    <meta property="og:image:height" content="700" />
     <meta property="og:image:alt" content="The Hidely window, listing open windows with their capture status" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hidely: hide any window from your screen share on Windows" />
+    <meta name="twitter:description" content="Keep the windows you choose out of Zoom, Teams, Discord, OBS, recordings and screenshots, while you still see them. Free and open source." />
+    <meta name="twitter:image" content="https://codingrule.github.io/Hidely/images/screenshot.png" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -30,7 +35,59 @@
         "softwareVersion": "0.4.2",
         "license": "https://opensource.org/licenses/MIT",
         "isAccessibleForFree": true,
+        "screenshot": "https://codingrule.github.io/Hidely/images/screenshot.png",
+        "author": { "@type": "Organization", "name": "Hidely contributors", "url": "https://github.com/CodingRule/Hidely" },
+        "featureList": "Hide chosen windows from screen sharing, recordings and screenshots; privacy sessions; meeting profiles; what viewers see preview; browser extension for private tabs",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+    <!-- Mirrors the Questions section below; keep the two in step. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I hide one window from a screen share and still see it myself?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Windows has a setting that leaves a window out of screen capture. Hidely turns it on for the windows you pick, then checks with Windows that it took before it says so."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work with Zoom, Teams, Discord or OBS?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, in the versions checked. Zoom, Teams, Discord, Google Meet, OBS, Firefox, Chrome and Edge all left the protected window out on Windows 11, and so did Snipping Tool and Print Screen. Apps change how they capture between versions, so the compatibility record lists each version, and the test above lets you check your own setup."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is anything still visible to viewers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Captures still draw the mouse pointer, so Hidely keeps it a plain arrow over protected windows. A window that just opened, or a private tab you switched to, can be seen for a moment before it's protected."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does Windows warn me when I install it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The installer isn't code-signed yet, so SmartScreen shows \"Windows protected your PC\". Choose More info, then Run anyway. Some antivirus may flag it too, because writing into another app is also what malware does. The code is open so you can check."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it free? Does it track me?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Free and open source under the MIT licence. No account, no analytics, nothing sent anywhere. See the privacy policy."
+            }
+          }
+        ]
       }
     </script>
     <link rel="stylesheet" href="site.css" />

@@ -1,0 +1,210 @@
+/* Pages built from Markdown (the compatibility record, extension notes, guides). Same
+   near-black world as the landing page, tuned for reading: one column, 70 characters. */
+:root {
+  color-scheme: dark;
+  --bg: #0a0a0c;
+  --surface: #141417;
+  --line: rgba(255, 255, 255, 0.1);
+  --text: #ececf0;
+  --text-2: #a1a1aa;
+  --red: #ff6b64;
+  --ok: #6fdc9c;
+  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "Cascadia Code", Consolas, ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.65 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--red);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: #ff8f89;
+}
+
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+}
+
+.skip:focus {
+  left: 16px;
+  top: 12px;
+  z-index: 1;
+  padding: 8px 12px;
+  background: var(--surface);
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  font: 700 18px var(--display);
+  text-decoration: none;
+}
+
+.brand svg {
+  width: 22px;
+  height: 22px;
+  color: var(--red);
+}
+
+.top nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  font-size: 15px;
+}
+
+.top nav a {
+  color: var(--text-2);
+  text-decoration: none;
+}
+
+.top nav a:hover {
+  color: var(--text);
+}
+
+.top nav .download {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.doc {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 48px 24px 64px;
+}
+
+.doc h1,
+.doc h2,
+.doc h3 {
+  font-family: var(--display);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.doc h1 {
+  margin: 0 0 24px;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  letter-spacing: -0.02em;
+}
+
+.doc h2 {
+  margin: 56px 0 16px;
+  font-size: 1.6rem;
+}
+
+.doc h3 {
+  margin: 36px 0 12px;
+  font-size: 1.2rem;
+}
+
+.doc p,
+.doc li {
+  max-width: 70ch;
+}
+
+.doc code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--surface);
+  font: 0.88em var(--mono);
+}
+
+.doc pre {
+  overflow-x: auto;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.doc pre code {
+  padding: 0;
+  background: none;
+}
+
+/* Wide tables scroll sideways inside the column instead of widening the page. */
+.doc table {
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+  margin: 24px 0;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.doc th,
+.doc td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.doc th {
+  color: var(--text-2);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.doc img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.doc blockquote {
+  margin: 24px 0;
+  padding: 4px 20px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text-2);
+}
+
+.foot {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 24px;
+  border-top: 1px solid var(--line);
+  color: var(--text-2);
+  font-size: 14px;
+}

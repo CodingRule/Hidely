@@ -10,6 +10,11 @@
 </p>
 
 <p align="center">
+  Works with <strong>Zoom</strong>, <strong>Microsoft Teams</strong>, <strong>Discord</strong>, <strong>Google Meet</strong>, <strong>OBS Studio</strong>,
+  browser screen sharing, Snipping Tool and Print Screen (<a href="docs/COMPATIBILITY.md">tested versions</a>).
+</p>
+
+<p align="center">
   <a href="https://github.com/CodingRule/Hidely/actions/workflows/ci.yml"><img src="https://github.com/CodingRule/Hidely/actions/workflows/ci.yml/badge.svg" alt="CI status" /></a>
   <img src="https://img.shields.io/badge/platform-Windows%2010%202004%2B%20%C2%B7%20x64-blue" alt="Windows 10 2004 or later, x64" />
   <img src="https://img.shields.io/badge/built%20with-Rust%20%2B%20Tauri%202-orange" alt="Built with Rust and Tauri 2" />
@@ -32,6 +37,8 @@
 <p align="center">
   <img src="docs/images/demo.gif" width="900" alt="Screen recording: a music player sits next to Hidely. Clicking Protect makes the music player vanish from the recording while Hidely shows Protection applied, and clicking Unprotect brings it back." />
 </p>
+
+**Hidely is a free, open-source Windows app that hides a window from screen sharing and recording.**
 
 You are sharing your screen in a meeting and need to check your password manager, a private chat
 or a terminal. Normally everyone watching sees it too. With Hidely, you choose the windows that
