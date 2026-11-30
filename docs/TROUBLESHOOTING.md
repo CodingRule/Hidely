@@ -45,5 +45,5 @@ See [EXTENSION.md](EXTENSION.md) for the full setup instructions.
 ## A shortcut doesn't work
 
 Another app may already own that key combination.
-Click **Change shortcuts** at the bottom left of Hidely, then choose a different combination under **Shortcuts**.
+In Hidely's sidebar, press **Edit** next to **Shortcuts** at the bottom left (or press Ctrl+K and choose **Change shortcuts**), then press the new combination.
 If Hidely says the new combination is taken, try another; the old shortcut keeps working until a new one is accepted.
