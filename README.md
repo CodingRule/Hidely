@@ -204,6 +204,8 @@ driver/              DWMShield kernel driver (optional, not built; see below)
 
 ## Limits you should know about
 
+See [Troubleshooting](docs/TROUBLESHOOTING.md) for fixes to common problems.
+
 - **Not every app has been tested.** The three main Windows capture methods and screen sharing in Chrome and Edge are confirmed; so are Zoom, Teams, Discord, OBS, Google Meet, Firefox, Snipping Tool and Print Screen, each in one version on Windows 11. Windows 10 is not yet. The [compatibility record](docs/COMPATIBILITY.md) lists exactly what was checked and how. Treat anything else as unknown until you have looked at it yourself.
 - **A new window can be seen briefly.** During a session, a window an app opens can appear in a capture for a moment before Hidely protects it (0 to 139 ms in our measurements).
 - **Don't use it on games with anti-cheat.** Hidely has to run a call inside the app it protects, and anti-cheat software treats that as tampering. It may block the change (Hidely then shows an Error), and it could flag your account. Roblox blocked it in our one observation.
