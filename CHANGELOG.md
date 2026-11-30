@@ -4,6 +4,17 @@ All notable changes to Hidely are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.4.2] - 2026-11-30
+
+### Fixed
+
+- Hidely now tells its window's browser engine (WebView2) when it goes to the tray, so the
+  engine pauses instead of carrying on as if the window were on screen. Hidely's total CPU
+  in the tray went from about 0.42% to 0.26% of one core in our measurement.
+- Text that was too faint to read comfortably now meets the WCAG AA contrast level: the
+  keyboard hints under the window list, the Settings and Diagnostics links, the count on
+  the selected filter, and the LIVE badge on the website.
+
 ## [0.4.1] - 2026-11-30
 
 ### Fixed
@@ -167,6 +178,7 @@ First release.
 - Screen-share test page.
 - Windows installer and portable executable.
 
+[0.4.2]: https://github.com/CodingRule/Hidely/releases/tag/v0.4.2
 [0.4.1]: https://github.com/CodingRule/Hidely/releases/tag/v0.4.1
 [0.4.0]: https://github.com/CodingRule/Hidely/releases/tag/v0.4.0
 [0.3.1]: https://github.com/CodingRule/Hidely/releases/tag/v0.3.1

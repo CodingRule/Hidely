@@ -1,11 +1,13 @@
 Hidely asks Windows to leave the windows you choose out of screen capture, while they stay visible to you.
 
-## What's new in 0.4.1
+## What's new in 0.4.2
 
-A small bug-fix release.
+Another small fix release.
 
-- **Quieter in the tray.** Hidely kept re-reading the window list every two seconds while it was closed to the tray. It now does nothing until you open it again.
-- **`Hidely.exe --quit` no longer opens Hidely** when it wasn't running. The same goes for `--end-session`.
+- **Lighter in the tray.** Hidely now pauses its window's browser engine when it goes to the tray. Its CPU use there went from about 0.42% to 0.26% of one core in our measurement.
+- **Easier to read.** The keyboard hints, the Settings and Diagnostics links, and the count on the selected filter were too faint. They now meet the WCAG AA contrast level.
+
+0.4.1 fixed Hidely re-reading the window list every two seconds while in the tray, and `Hidely.exe --quit` opening Hidely when it wasn't running.
 
 Everything else is the same as 0.4.0: "What viewers see", protection that is re-checked during a session, the session summary, the meeting app offer, the keyboard-first window list and Ctrl+K command palette, and the first-run tour. See the [changelog](https://github.com/CodingRule/Hidely/blob/main/CHANGELOG.md).
 
@@ -23,10 +25,10 @@ Pick one of the app downloads below. Neither needs Rust, Node or any other devel
 
 | File | What it is |
 |---|---|
-| **Hidely_0.4.1_x64-setup.exe** | Installer. Adds Hidely to the Start menu and installs Microsoft's WebView2 runtime for you if it is missing. Recommended. |
-| **Hidely_0.4.1_x64-portable.exe** | Single file, no install. Just run it. Needs the WebView2 runtime, which Windows 11 already has. |
-| **hidely-extension_0.4.1.zip** | The browser extension, to unzip and load in Chrome or Edge if you don't use the store version. Optional. |
-| **hidely-cli_0.4.1_x64.exe** | Optional command-line tool for scripts. |
+| **Hidely_0.4.2_x64-setup.exe** | Installer. Adds Hidely to the Start menu and installs Microsoft's WebView2 runtime for you if it is missing. Recommended. |
+| **Hidely_0.4.2_x64-portable.exe** | Single file, no install. Just run it. Needs the WebView2 runtime, which Windows 11 already has. |
+| **hidely-extension_0.4.2.zip** | The browser extension, to unzip and load in Chrome or Edge if you don't use the store version. Optional. |
+| **hidely-cli_0.4.2_x64.exe** | Optional command-line tool for scripts. |
 
 Requires Windows 10 version 2004 or later, 64-bit Windows. Hidely is Windows-only.
 

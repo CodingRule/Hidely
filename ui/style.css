@@ -346,6 +346,10 @@ body.maximized .shell {
   flex: 1;
 }
 
+.filter[aria-pressed="true"] .count {
+  color: var(--text);
+}
+
 .filter .count {
   min-width: 22px;
   padding: 0 6px;
@@ -448,15 +452,10 @@ body.maximized .shell {
   padding: 0 10px;
 }
 
-/* Quiet links wait until the pointer or the keyboard is in the sidebar. An available
-   update and the administrator restart are never dimmed. */
+/* Sidebar links stay readable (above 4.5:1) at all times; they are quiet by being small
+   and grey, not by fading out. */
 .links .link:not(.loud) {
-  opacity: 0.7;
-}
-
-.sidebar:hover .links .link,
-.sidebar:focus-within .links .link {
-  opacity: 1;
+  color: var(--text-2);
 }
 
 /* ------------------------------------------------------------- profiles */
@@ -1010,16 +1009,11 @@ tr:focus-within .pin,
   color: var(--text-3);
   font-size: 11px;
   line-height: 16px;
-  opacity: 0.55;
-  transition: opacity 120ms;
 }
 
 .keyhints kbd {
   margin-right: 3px;
-}
-
-.panel:focus-within .keyhints {
-  opacity: 1;
+  color: var(--text-2);
 }
 
 .error {

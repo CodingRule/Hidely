@@ -1082,8 +1082,18 @@ fn show_note(app: &AppHandle, note: &Note) {
     });
 }
 
+/// Tell WebView2 whether its window is on screen. Hiding a window does not tell it, so a
+/// window in the tray kept rendering and running timers as if it were visible. With this
+/// off, Chromium throttles the page and `document.hidden` becomes true.
+fn set_webview_visible(window: &tauri::WebviewWindow, visible: bool) {
+    let _ = window.with_webview(move |webview| unsafe {
+        let _ = webview.controller().SetIsVisible(visible);
+    });
+}
+
 fn open_main(app: &AppHandle) {
     if let Some(window) = app.get_webview_window("main") {
+        set_webview_visible(&window, true);
         let _ = window.show();
         let _ = window.unminimize();
         let _ = window.set_focus();
@@ -1493,6 +1503,9 @@ fn main() {
                 if window.label() == "main" {
                     api.prevent_close();
                     let _ = window.hide();
+                    if let Some(main) = window.app_handle().get_webview_window("main") {
+                        set_webview_visible(&main, false);
+                    }
                     // WebView2 keeps reporting the page as visible after the window is
                     // hidden, so the page is told directly and stops its refresh timer.
                     let _ = window.emit("main-visibility", false);
