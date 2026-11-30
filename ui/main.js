@@ -1075,9 +1075,17 @@
   listen("state-changed", refresh);
   window.addEventListener("focus", refresh);
   // Nothing is redrawn while the window is hidden (in the tray or minimised); it catches up
-  // the moment it shows again.
-  setInterval(() => {
-    if (!document.hidden) refresh();
+  // the moment it shows again. WebView2 keeps `document.hidden` false when the window is
+  // sent to the tray, so the backend says so itself with `main-visibility`.
+  let inTray = false;
+  listen("main-visibility", (event) => {
+    inTray = event.payload === false;
+    if (!inTray) refresh();
+  });
+  setInterval(async () => {
+    if (inTray || document.hidden) return;
+    if (await appWindow?.isMinimized?.().catch(() => false)) return;
+    refresh();
   }, 2000);
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) refresh();

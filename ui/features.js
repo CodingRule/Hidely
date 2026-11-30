@@ -625,6 +625,10 @@
     buildViewer();
     $("open-viewer")?.addEventListener("click", openViewer);
     listen("open-viewer", () => openViewer());
+    // Sent to the tray: WebView2 doesn't report that as hidden, so close the picture here.
+    listen("main-visibility", (event) => {
+      if (event?.payload === false && viewer.dialog?.open) viewer.dialog.close();
+    });
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) stopViewer();
       else if (viewerLive() && !viewer.busy && !viewer.timer) capture();

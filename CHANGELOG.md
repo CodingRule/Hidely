@@ -4,6 +4,17 @@ All notable changes to Hidely are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.4.1] - 2026-11-30
+
+### Fixed
+
+- Hidely kept re-reading the window list every two seconds while it was closed to the tray,
+  because the window's page was never told it had been hidden. It now goes quiet in the tray
+  and catches up the moment it opens. "What viewers see" also closes when Hidely goes to the
+  tray.
+- Running `Hidely.exe --quit` or `--end-session` when Hidely wasn't open started Hidely
+  instead of doing nothing. These now exit straight away, like `--protect-window` already did.
+
 ## [0.4.0] - 2026-11-25
 
 ### Added
@@ -156,6 +167,7 @@ First release.
 - Screen-share test page.
 - Windows installer and portable executable.
 
+[0.4.1]: https://github.com/CodingRule/Hidely/releases/tag/v0.4.1
 [0.4.0]: https://github.com/CodingRule/Hidely/releases/tag/v0.4.0
 [0.3.1]: https://github.com/CodingRule/Hidely/releases/tag/v0.3.1
 [0.3.0]: https://github.com/CodingRule/Hidely/releases/tag/v0.3.0

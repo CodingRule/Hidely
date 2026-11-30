@@ -1087,6 +1087,7 @@ fn open_main(app: &AppHandle) {
         let _ = window.show();
         let _ = window.unminimize();
         let _ = window.set_focus();
+        let _ = window.emit("main-visibility", true);
     }
 }
 
@@ -1356,11 +1357,13 @@ fn main() {
         native_host::run();
         return;
     }
-    // A window request with no app running has nowhere to go. Do not start the app for it.
+    // A request meant for a running copy has nowhere to go when none is running. Starting the
+    // app for it would do the opposite of what was asked ("--quit" would open Hidely).
     let launch: Vec<String> = std::env::args().collect();
-    let is_window_request =
-        launch.iter().any(|argument| argument == "--protect-window" || argument == "--unprotect-window");
-    if is_window_request && !system::is_app_running() {
+    let for_running_copy = launch.iter().any(|argument| {
+        matches!(argument.as_str(), "--protect-window" | "--unprotect-window" | "--quit" | "--end-session")
+    });
+    if for_running_copy && !system::is_app_running() {
         return;
     }
 
@@ -1490,6 +1493,9 @@ fn main() {
                 if window.label() == "main" {
                     api.prevent_close();
                     let _ = window.hide();
+                    // WebView2 keeps reporting the page as visible after the window is
+                    // hidden, so the page is told directly and stops its refresh timer.
+                    let _ = window.emit("main-visibility", false);
                 }
             }
         })

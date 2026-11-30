@@ -1,16 +1,13 @@
 Hidely asks Windows to leave the windows you choose out of screen capture, while they stay visible to you.
 
-## What's new in 0.4.0
+## What's new in 0.4.1
 
-- **What viewers see.** A picture of your screen as Windows screen capture returns it on this PC, refreshed once a second while it is open. Protected windows are missing from it. The picture is never saved or sent.
-- **Protected windows are re-checked.** If an app resets its protection during a session, Hidely says so and protects the window again, up to three times. Each row shows when it was last checked.
-- **Session summary.** Ending a session shows how long it ran, how many windows were hidden, and anything that went wrong.
-- **Meeting app offer.** When Zoom, Teams, OBS or Webex opens, Hidely offers to start a session. It only offers; it never starts by itself. You can turn this off in Settings.
-- **Keyboard and command palette.** Arrow keys select, Enter protects, P pins, `/` searches, and Ctrl+K lists everything Hidely can do.
-- **First-run tour.** Three short steps the first time Hidely opens. It can be skipped, and replayed from Settings.
-- **A refreshed look**, with status wording that says what viewers get: "Hidden from capture" and "Visible to viewers".
+A small bug-fix release.
 
-The full list is in the [changelog](https://github.com/CodingRule/Hidely/blob/main/CHANGELOG.md).
+- **Quieter in the tray.** Hidely kept re-reading the window list every two seconds while it was closed to the tray. It now does nothing until you open it again.
+- **`Hidely.exe --quit` no longer opens Hidely** when it wasn't running. The same goes for `--end-session`.
+
+Everything else is the same as 0.4.0: "What viewers see", protection that is re-checked during a session, the session summary, the meeting app offer, the keyboard-first window list and Ctrl+K command palette, and the first-run tour. See the [changelog](https://github.com/CodingRule/Hidely/blob/main/CHANGELOG.md).
 
 ## Please read before relying on it
 
@@ -26,10 +23,10 @@ Pick one of the app downloads below. Neither needs Rust, Node or any other devel
 
 | File | What it is |
 |---|---|
-| **Hidely_0.4.0_x64-setup.exe** | Installer. Adds Hidely to the Start menu and installs Microsoft's WebView2 runtime for you if it is missing. Recommended. |
-| **Hidely_0.4.0_x64-portable.exe** | Single file, no install. Just run it. Needs the WebView2 runtime, which Windows 11 already has. |
-| **hidely-extension_0.4.0.zip** | The browser extension, to unzip and load in Chrome or Edge if you don't use the store version. Optional. |
-| **hidely-cli_0.4.0_x64.exe** | Optional command-line tool for scripts. |
+| **Hidely_0.4.1_x64-setup.exe** | Installer. Adds Hidely to the Start menu and installs Microsoft's WebView2 runtime for you if it is missing. Recommended. |
+| **Hidely_0.4.1_x64-portable.exe** | Single file, no install. Just run it. Needs the WebView2 runtime, which Windows 11 already has. |
+| **hidely-extension_0.4.1.zip** | The browser extension, to unzip and load in Chrome or Edge if you don't use the store version. Optional. |
+| **hidely-cli_0.4.1_x64.exe** | Optional command-line tool for scripts. |
 
 Requires Windows 10 version 2004 or later, 64-bit Windows. Hidely is Windows-only.
 
